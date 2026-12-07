@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDIAN RACING LEGENDS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <h1>INDIAN RACING LEGENDS</h1>
+        <p>DRIVE • RACE • WIN</p>
+        <p id="loadingText">LOADING GAME...</p>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <p id="percentage">0%</p>
+    </div>
+
+    <!-- LOBBY -->
+    <div class="screen lobby-screen" id="lobbyScreen">
+        <h1>INDIAN RACING LEGENDS</h1>
+        <p>DRIVE • RACE • WIN</p>
+
+        <button onclick="showCarSelection()">🏁 PLAY NOW</button>
+        <button onclick="openGarage()">🏎️ GARAGE</button>
+    </div>
+
+    <!-- GARAGE -->
+    <div class="screen garage-screen" id="garageScreen">
+        <h1>🏎️ MY GARAGE</h1>
+        <p>CUSTOMIZE YOUR SUPERCAR</p>
+
+        <div id="garagePreview"></div>
+
+        <h2>CHOOSE CAR COLOUR</h2>
+
+        <div class="color-options">
+            <button class="color-btn selected"
+                style="background:#e32636"
+                onclick="changeCarColor('#e32636',this)"
+                aria-label="Red"></button>
+
+            <button class="color-btn"
+                style="background:#1769e0"
+                onclick="changeCarColor('#1769e0',this)"
+                aria-label="Blue"></button>
+
+            <button class="color-btn"
+                style="background:#171717"
+                onclick="changeCarColor('#171717',this)"
+                aria-label="Black"></button>
+
+            <button class="color-btn"
+                style="background:#f4f4f4"
+                onclick="changeCarColor('#f4f4f4',this)"
+                aria-label="White"></button>
+
+            <button class="color-btn"
+                style="background:#16a34a"
+                onclick="changeCarColor('#16a34a',this)"
+                aria-label="Green"></button>
+
+            <button class="color-btn"
+                style="background:#facc15"
+                onclick="changeCarColor('#facc15',this)"
+                aria-label="Yellow"></button>
+        </div>
+
+        <p id="garageMessage">CHOOSE YOUR FAVOURITE COLOUR</p>
+
+        <button onclick="saveCarColor()">SAVE COLOUR</button>
+        <button onclick="closeGarage()">BACK TO LOBBY</button>
+    </div>
+
+    <!-- CAR SELECTION -->
+    <div class="screen car-selection" id="carSelection">
+        <h1>SELECT YOUR CAR</h1>
+        <p>CHOOSE YOUR RIDE</p>
+
+        <div class="car-container">
+
+            <div class="car-card" onclick="selectCar('sports')">
+                <img src="assets/sports-car.jpeg" alt="Sports Car">
+                <h2>SPORTS CAR</h2>
+                <p>High Speed • Racing Power</p>
+            </div>
+
+            <div class="car-card" onclick="selectCar('suv')">
+                <img src="assets/suv.jpeg" alt="SUV">
+                <h2>LUXURY SUV</h2>
+                <p>Power • Strong Handling</p>
+            </div>
+
+            <div class="car-card" onclick="selectCar('sedan')">
+                <img src="assets/sedan.jpeg" alt="Sedan">
+                <h2>LUXURY SEDAN</h2>
+                <p>Comfort • Balanced Speed</p>
+            </div>
+
+            <div class="car-card" onclick="selectCar('supercar')">
+                <img src="assets/supercar.jpeg" alt="Supercar">
+                <h2>SUPERCAR</h2>
+                <p>Maximum Speed • Extreme Power</p>
+            </div>
+
+        </div>
+
+        <button id="startButton" onclick="startYourPlay()" disabled>
+            START YOUR PLAY
+        </button>
+
+        <button onclick="backToLobby()">BACK TO LOBBY</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div class="screen game-screen" id="gameScreen">
+
+        <h1>INDIAN RACING LEGENDS</h1>
+
+        <div id="gameContainer"></div>
+
+        <div class="game-controls">
+            <button id="leftButton">⬅ LEFT</button>
+            <button id="rightButton">RIGHT ➡</button>
+            <button id="brakeButton">BRAKE</button>
+            <button id="accelerateButton">ACCELERATE</button>
+        </div>
+
+        <!-- GEARBOX -->
+        <div id="gearPanel">
+
+            <h3>MANUAL TRANSMISSION</h3>
+
+            <div class="gearGrid">
+                <button onclick="shiftGear(1)">1</button>
+                <button onclick="shiftGear(3)">3</button>
+                <button onclick="shiftGear(5)">5</button>
+                <button onclick="shiftGear(2)">2</button>
+                <button onclick="shiftGear(4)">4</button>
+                <button onclick="shiftGear(6)">6</button>
+            </div>
+
+            <div class="gearBottom">
+                <button onclick="shiftGear(-1)">R</button>
+                <button onclick="shiftGear(0)">N</button>
+            </div>
+
+            <button id="clutchButton" onclick="toggleClutch()">
+                CLUTCH OFF
+            </button>
+
+            <p>GEAR: <span id="gearDisplay">N</span></p>
+            <p>SPEED: <span id="speedDisplay">0</span> KM/H</p>
+
+            <button type="button" id="exitGameButton">
+                EXIT GAME
+            </button>
+        </div>
+    </div>
+
+    <!-- THREE.JS -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+/* LOADING */
+
+.loading-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: url("./images/new-bg.png.png") center/cover no-repeat;
+}
+
+.loading-screen h1 {
+    font-size: clamp(30px, 5vw, 65px);
+    text-shadow: 3px 3px 10px black;
+}
+
+.loading-screen p {
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+}
+
+.progress-bar {
+    width: 400px;
+    max-width: 85%;
+    height: 22px;
+    background: #222;
+    border: 2px solid white;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffcc00, #ff4500);
+    transition: width 0.1s;
+}
+
+#percentage {
+    color: #ffcc00;
+    font-size: 30px;
+}
+
+/* ALL SCREENS */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+}
+
+/* LOBBY */
+
+.lobby-screen {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: url("./images/lobby-bg.png") center/cover no-repeat;
+}
+
+.lobby-screen h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    text-shadow: 3px 3px 10px black;
+}
+
+.lobby-screen p {
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+button {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.lobby-screen button,
+.garage-screen > button,
+.car-selection > button {
+    padding: 15px 35px;
+    margin: 10px;
+    background: linear-gradient(45deg, #ff2600, #ff9900);
+    color: white;
+    border: 2px solid white;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.lobby-screen button:hover,
+.garage-screen > button:hover,
+.car-selection > button:hover {
+    transform: scale(1.06);
+}
+
+/* GARAGE */
+
+.garage-screen {
+    background: linear-gradient(135deg, #101827, #26364d);
+}
+
+#garagePreview {
+    width: 100%;
+    max-width: 850px;
+    height: 400px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 3px solid orange;
+    border-radius: 15px;
+    background: #182b43;
+}
+
+#garagePreview canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 25px;
+}
+
+.color-btn {
+    width: 55px;
+    height: 55px;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.color-btn.selected {
+    outline: 4px solid orange;
+    transform: scale(1.15);
+}
+
+/* CAR SELECTION */
+
+.car-selection {
+    flex-direction: column;
+    align-items: center;
+    background: url("./images/lobby-bg.png") center/cover fixed;
+}
+
+.car-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+.car-card {
+    padding: 15px;
+    background: rgba(8, 12, 20, 0.9);
+    border: 2px solid #777;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.car-card:hover,
+.car-card.selected {
+    border-color: #ffcc00;
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px #ffcc00;
+}
+
+.car-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+.car-card h2 {
+    color: #ffcc00;
+}
+
+.car-card p {
+    font-size: 14px;
+}
+
+#startButton:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* GAME */
+
+.game-screen {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    background: #101827;
+}
+
+.game-screen h1 {
+    font-size: clamp(22px, 4vw, 38px);
+}
+
+#gameContainer {
+    width: 100%;
+    max-width: 1200px;
+    height: 65vh;
+    min-height: 350px;
+    overflow: hidden;
+    border: 2px solid #777;
+    border-radius: 12px;
+    background: #87ceeb;
+}
+
+#gameContainer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* GAME CONTROLS */
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.game-controls button {
+    padding: 14px 22px;
+    background: linear-gradient(45deg, #ff2600, #ff9900);
+    color: white;
+    border: 2px solid white;
+    border-radius: 10px;
+}
+
+/* GEAR PANEL */
+
+#gearPanel {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    width: 190px;
+    padding: 15px;
+    background: #151923;
+    border: 2px solid orange;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.gearGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+#gearPanel button {
+    padding: 10px;
+    background: #303949;
+    color: white;
+    border: 1px solid white;
+    border-radius: 6px;
+}
+
+.gearBottom {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#clutchButton {
+    width: 100%;
+    margin-top: 12px;
+    background: #a52a2a !important;
+}
+
+#clutchButton.active {
+    background: green !important;
+}
+
+/* TABLET */
+
+@media(max-width: 950px) {
+    .car-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #gearPanel {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin: 20px auto;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    .car-container {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+
+    #garagePreview {
+        height: 280px;
+    }
+
+    .game-controls button {
+        padding: 12px;
+    }
+
+    .screen {
+        padding: 15px;
+    }
+}
+#gameContainer {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#gameContainer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#gearPanel {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+#gearPanel button {
+    position: relative;
+    z-index: 1001;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.game-controls {
+    position: relative;
+    z-index: 1000;
+}
+
+.game-controls button {
+    touch-action: none;
+}
